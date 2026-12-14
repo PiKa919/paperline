@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.onnx binary
+*.wasm binary
+# The final single-space token and line endings are significant.
+engine/**/dict.txt binary

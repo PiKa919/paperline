@@ -1,0 +1,72 @@
+{
+  "det": {
+    "repo": "PaddlePaddle/PP-OCRv5_mobile_det_onnx",
+    "revision": "e6f4fa85f00e168c862bc462aebca69eef9b3d3d",
+    "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
+    "bytes": 4826518,
+    "num_classes": -1
+  },
+  "ch": {
+    "repo": "PaddlePaddle/PP-OCRv5_mobile_rec_onnx",
+    "revision": "ed152b8b495f84de93cda5709d768548a9127622",
+    "sha256": "da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092",
+    "bytes": 16534782,
+    "num_classes": 18385
+  },
+  "korean": {
+    "repo": "PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx",
+    "revision": "5c6f574b8e2230adf4287b33e736d71b9fabd28e",
+    "sha256": "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08",
+    "bytes": 13418787,
+    "num_classes": 11947
+  },
+  "arabic": {
+    "repo": "PaddlePaddle/arabic_PP-OCRv5_mobile_rec_onnx",
+    "revision": "14aaedcd75825982689ecf5cd64ab33ee083215a",
+    "sha256": "799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110",
+    "bytes": 7998947,
+    "num_classes": 749
+  },
+  "cyrillic": {
+    "repo": "PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx",
+    "revision": "2cef88145434beb8afa9dd82d77d799eb1ad7b29",
+    "sha256": "5371ee1ddaa7983cc62d0818d99e982b6804638c85e4f960d59a574094e172e5",
+    "bytes": 8048799,
+    "num_classes": 852
+  },
+  "devanagari": {
+    "repo": "PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx",
+    "revision": "251aec19e36739540d35e2cc943f6aa7503b98e5",
+    "sha256": "cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986",
+    "bytes": 7912311,
+    "num_classes": 570
+  },
+  "latin": {
+    "repo": "PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx",
+    "revision": "89d3a50e2c27e2e7cceeab0e944c25c807d5db4f",
+    "sha256": "7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498",
+    "bytes": 8042023,
+    "num_classes": 838
+  },
+  "textline_ori": {
+    "repo": "PaddlePaddle/PP-LCNet_x0_25_textline_ori_onnx",
+    "revision": "aea1f18d97338aaf84b463f90192f2820524a00a",
+    "sha256": "94a6a0a0425f2b5f08b5df72086f2d72abe40f1d22f6d12d2cd83674f11f2ff3",
+    "bytes": 1019454,
+    "num_classes": 2
+  },
+  "doc_ori": {
+    "repo": "PaddlePaddle/PP-LCNet_x1_0_doc_ori_onnx",
+    "revision": "7330ab7039123e46af2dc03154b9969aa412c61d",
+    "sha256": "af9a0a4f317ff0709ce752067807f819cb15d883f8ecad89f28df1c6ee2d9c92",
+    "bytes": 6788069,
+    "num_classes": 4
+  },
+  "greek": {
+    "repo": "PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx",
+    "revision": "8152b89d2ee0e1d4c92decab75fe75e5e3d836b6",
+    "sha256": "2acf17fcaea2bc81b878e311e6263b8885f48bb03796f75f9f30ed3242bbaa6d",
+    "bytes": 7808735,
+    "num_classes": 356
+  }
+}

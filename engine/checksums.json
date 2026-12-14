@@ -1,0 +1,86 @@
+{
+  "models/int8-wo/arabic/dict.txt": {
+    "bytes": 2371,
+    "sha256": "2a215ea5877f01b1f8c8803783cda73707222c39a84d4a6cfee9ef502c48248e"
+  },
+  "models/int8-wo/arabic/inference.onnx": {
+    "bytes": 2110139,
+    "sha256": "9a12ff9cf4bdcde50abc6d95a2c44531b82cb2715d9d079d2ff9b827edde9903"
+  },
+  "models/int8-wo/ch/dict.txt": {
+    "bytes": 74014,
+    "sha256": "e5f8ca61ba03d3a247d06b013119982fa6de2bd48a846018b67bca57ffc56de1"
+  },
+  "models/int8-wo/ch/inference.onnx": {
+    "bytes": 4385196,
+    "sha256": "874a015555bcba46fa4e9bfda3b5c6703ed32c6a84db3d851571e878cbb0872f"
+  },
+  "models/int8-wo/cyrillic/dict.txt": {
+    "bytes": 2783,
+    "sha256": "5fc393a91808ca21ba2e34596b40cbf51563fc2d76195d2d70c7053af496843f"
+  },
+  "models/int8-wo/cyrillic/inference.onnx": {
+    "bytes": 2123426,
+    "sha256": "9cdee4246769a9eb6fb1733a2f5fa7a3951e353015b72e585de1f79787d8c2da"
+  },
+  "models/int8-wo/det/inference.onnx": {
+    "bytes": 1269632,
+    "sha256": "b74112eccddd01cf5eff5b90a33deba59595d230d39f184ccffc2ff832f43e74"
+  },
+  "models/int8-wo/devanagari/dict.txt": {
+    "bytes": 1945,
+    "sha256": "0971b9ee81af10e7e1c61a95c3ee3e6a3d467615c73a22a372a4abdf90ffae4d"
+  },
+  "models/int8-wo/devanagari/inference.onnx": {
+    "bytes": 2087047,
+    "sha256": "50bdc993932acc65d489af61db233431525b4f722c2ab0493cfc7f71b36d9b79"
+  },
+  "models/int8-wo/doc_ori/inference.onnx": {
+    "bytes": 1810090,
+    "sha256": "c2c223cf13b4e7795db4daf4b04022193b8311a0b861cdee0d463a1c7e62a068"
+  },
+  "models/int8-wo/greek/dict.txt": {
+    "bytes": 1105,
+    "sha256": "e1b4d3316673fee504b971fd3887a0a97541f628c048c02e89099428d1f4ade1"
+  },
+  "models/int8-wo/greek/inference.onnx": {
+    "bytes": 2059441,
+    "sha256": "591321d85b45120c4e95c5ebec27be489e3901e657ec05f565b5caf2f4e62a8f"
+  },
+  "models/int8-wo/korean/dict.txt": {
+    "bytes": 47453,
+    "sha256": "bced5f0a26181e5b728e7468d4ff17459824bab39798a952932edacf9ef6533a"
+  },
+  "models/int8-wo/korean/inference.onnx": {
+    "bytes": 3554685,
+    "sha256": "a7b5aa52060c2c76d9a308cb77225eb30666928ee362aa4da5cf287be420e31b"
+  },
+  "models/int8-wo/latin/dict.txt": {
+    "bytes": 2618,
+    "sha256": "b95923300a0656f8169feee90143cbfcdb62d82a37b54e6b12c224c3e584916f"
+  },
+  "models/int8-wo/latin/inference.onnx": {
+    "bytes": 2121620,
+    "sha256": "674e3ab92b05ca3ab1fa680bd2c483556559b94acdd4f4af8d0fa22e09899558"
+  },
+  "models/int8-wo/textline_ori/inference.onnx": {
+    "bytes": 292323,
+    "sha256": "701c60df2f9ee836911c60eaa87586732a7b425e52bddf429507308c72324b83"
+  },
+  "ocr_wasm.js": {
+    "bytes": 19353,
+    "sha256": "7db65889ed28d2f5619b7061ea942474ce4ba4d037b4dd593e579ce302b41d57"
+  },
+  "ocr_wasm_bg.wasm": {
+    "bytes": 7683247,
+    "sha256": "4f665e4c52ca0614fc0b052bd1d97dedea1866e95cea474d59aac36c9e97c648"
+  },
+  "invoice.json": {
+    "bytes": 32634,
+    "sha256": "d307b94ff6a84bd48e1e41f994dae57398206f5b5d042e4a6e1c852adc472b42"
+  },
+  "invoice.mjs": {
+    "bytes": 3611,
+    "sha256": "c98f0e036cb1d881dae6f6904dba23e2c66dfccb623cdb13088c9d5efd25e06e"
+  }
+}

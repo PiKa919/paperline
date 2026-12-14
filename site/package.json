@@ -1,0 +1,12 @@
+{
+  "name": "paperline-static",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "bun test lines.test.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438",
+    "@fontsource-variable/dm-sans": "5.3.1"
+  }
+}

@@ -1,0 +1,86 @@
+const TYPE_WORDS: &[(&str, &str)] = &[
+    (
+        "utility_bill",
+        concat!(
+            r###"(?<!\w)(?:electricity\ bill|elektriciteit|riscaldamento|electricidad|consommation|electricity"###,
+            r###"|energy\ bill|forbrukning|consumption|abbonamento|electricite|zahlerstand|elettricita|λογαριασμοσ"###,
+            r###"|reikningur|abonnement|water\ bill|meterstand|telephonie|mobilfunk|telefonie|broadband|τιμολογιο"###,
+            r###"|verbrauch|chauffage|contatore|compteur|services|elektrik|saskaita|operator|kontrakt|festnetz|bolletta"###,
+            r###"|rechnung|leistung|contador|internet|gas\ bill|verbruik|kulutus|factura|utility|faktura|telecom|facture"###,
+            r###"|invoice|factuur|heating|forbrug|fattura|consumo|forfait|energia|regning|heizung|forbruk|tariffa"###,
+            r###"|energie|szamla|abonne|tariff|mobile|energy|erdgas|tarifa|wasser|fatura|vatten|rekins|tarif|fibre|sahko"###,
+            r###"|acqua|lasku|meter|strom|fiber|water|ligne|racun|linea|luce|arve|agua|nota|cups|vand|pdl|ean|pdr|kwh"###,
+            r###"|eau|gaz|pce|gas|pod|el)(?!\w)"###,
+        ),
+    ),
+    (
+        "bank_statement",
+        concat!(
+            r###"(?<!\w)(?:account\ statement|rekeningafschrift|releve\ de\ compte|reikningsyfirlit|closing\ balance"###,
+            r###"|balance\ brought|opening\ balance|nouveau\ solde|ancien\ solde|wertstellung|transactions|movimientos"###,
+            r###"|kontoauszug|buchungstag|kontoutdrag|kontoudtog|valjavote|afschrift|statement|movimenti|bancaire"###,
+            r###"|extracto|estratto|izraksts|izpisek|kivonat|tiliote|balance|extrato|extrait|israsas|wyciag|extras"###,
+            r###"|credit|releve|banque|valuta|debit|vypis|banco|saldo|banca|haben|solde|izvod|iban|soll|bank)(?!\w)"###,
+        ),
+    ),
+    (
+        "tax_document",
+        concat!(
+            r###"(?<!\w)(?:certificazione\ unica|inkomstenbelasting|taxe\ d'habitation|avis\ d'imposition"###,
+            r###"|belastingaanslag|einkommensteuer|self\ assessment|financna\ sprava|steuerbescheid|tax\ assessment"###,
+            r###"|inland\ revenue|dichiarazione|financni\ urad|taxe\ fonciere|εκκαθαριστικο|steuernummer|avis\ d'impot"###,
+            r###"|council\ tax|adoigazolas|steuerjahr|tributaria|income\ tax|adohatosag|tax\ return|φορολογιασ|belasting"###,
+            r###"|steuer\-id|tax\ year|nodoklis|hacienda|tax\ code|mokestis|tributo|imposta|φορολογ|redditi|revenue"###,
+            r###"|impozit|imposte|tributi|podatek|aanslag|verotus|skattur|impots|davcna|εφορια|income|revenu|steuer"###,
+            r###"|impot|unico|skatt|porez|φοροσ|vero|taxe|maks|fisc|tasi|irpf|tari|p800|skat|tax|pit|ado|dan|imu"###,
+            r###"|p60)(?!\w)"###,
+        ),
+    ),
+    (
+        "residence_certificate",
+        concat!(
+            r###"(?<!\w)(?:basisregistratie\ personen|certificado\ de\ residencia|certificate\ of\ residence"###,
+            r###"|attestation\ de\ residence|uvjerenje\ o\ prebivalistu|registration\ certificate"###,
+            r###"|certificato\ di\ residenza|potrdilo\ o\ prebivaliscu|attestation\ de\ domicile"###,
+            r###"|bestatigung\ der\ meldung|atestado\ de\ residencia|deklareta\ dzivesvieta|gyvenamosios\ vietos"###,
+            r###"|potvrdenie\ o\ pobyte|hoofdverblijfplaats|wohnsitzbestatigung|potvrzeni\ o\ pobytu|meldebescheinigung"###,
+            r###"|registered\ address|stato\ di\ famiglia|domicilio\ fiscal|basisregistratie|meldebestatigung"###,
+            r###"|proof\ of\ address|empadronamiento|registro\ civil|melderegister|certificat\ de|folkbokforing"###,
+            r###"|bescheinigung|bostedsattest|trvaly\ pobyt|prebivaliste|ayuntamiento|lakcimkartya|dzivesvietas"###,
+            r###"|bopælsattest|municipality|zameldowanie|prebivalisce|personbevis|folkbokford|meldezettel|certificado"###,
+            r###"|burgerburo|adeverinta|meldedaten|certificat|aufenthalt|uittreksel|einwohner|residence|domicilio"###,
+            r###"|residenza|anagrafe|gemeinde|wohnsitz|certidao|elukoht|volante|padron|lakcim|mairie|brp|zmr)(?!\w)"###,
+        ),
+    ),
+    (
+        "insurance",
+        concat!(
+            r###"(?<!\w)(?:attestation\ d'assurance|health\ insurance|caisse\ maladie|assicurazione|ubezpieczenie"###,
+            r###"|apdrosinasana|versicherung|krankenkasse|zavarovanje|haftpflicht|verzekering|forsakring|forsikring"###,
+            r###"|osiguranje|versichert|assicurato|couverture|kindlustus|biztositas|draudimas|pojisteni|poistenie"###,
+            r###"|asigurare|assurance|insurance|mutuelle|trygging|vorsorge|ασφαλιση|garantie|ασφαλιστ|vakuutus|polizza"###,
+            r###"|hausrat|seguros|deckung|kranken|premium|apolice|poliza|seguro|policy|assure|premio|police|pramie"###,
+            r###"|polisa|polis|prime)(?!\w)"###,
+        ),
+    ),
+    (
+        "government_letter",
+        concat!(
+            r###"(?<!\w)(?:bezirkshauptmannschaft|sozialversicherung|securite\ sociale|seguridad\ social"###,
+            r###"|auslanderbehorde|social\ security|amministrazione|france\ travail|administration|administracion"###,
+            r###"|bundesrepublik|familienkasse|gouvernement|notification|ministerium|departement|allocations|convocation"###,
+            r###"|pole\ emploi|prefecture|arbeitsamt|republique|aufenthalt|prefettura|ministerio|government|kindergeld"###,
+            r###"|repubblica|ministerie|ministere|migration|landkreis|jobcenter|regierung|ministero|municipio|ministry"###,
+            r###"|gemeente|courrier|republic|decision|gobierno|bescheid|pension|agentur|governo|behorde|council|bureau"###,
+            r###"|agence|agency|office|rente|land|cpam|inps|visa|caf|amt|ams)(?!\w)"###,
+        ),
+    ),
+    (
+        "id_document",
+        concat!(
+            r###"(?<!\w)(?:documento\ de\ identidad|residence\ permit|carta\ d'identita|carte\ d'identite"###,
+            r###"|aufenthaltstitel|personalausweis|titre\ de\ sejour|identity\ card|passeport|reisepass|passport|nie"###,
+            r###"|dni)(?!\w)"###,
+        ),
+    ),
+];

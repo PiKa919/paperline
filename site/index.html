@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paperline — Private image and PDF to text</title>
+    <meta
+      name="description"
+      content="Extract text from images and PDF pages in your browser. Your document stays on your device."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button class="brand" id="home" aria-label="Paperline home">
+          <img src="mark.svg" width="34" height="34" alt="" />Paperline
+        </button>
+        <nav>
+          <button data-dialog="guide">How it works</button
+          ><button data-dialog="privacy">
+            <i data-icon="lock"></i>Privacy
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="start">
+        <h1>Turn documents into text</h1>
+        <p class="subtitle">
+          Extract, copy and save text from images and PDFs, right in your
+          browser.
+        </p>
+        <div id="drop">
+          <img src="scan.svg" class="drawing" alt="" draggable="false" />
+          <div class="actions">
+            <h2>Drop a file here</h2>
+            <p>PDF, PNG, JPG or WebP · Up to 25 MB</p>
+            <button class="primary" id="choose">
+              <i data-icon="folder"></i>Choose file
+            </button>
+            <div class="paste">
+              or paste an image with <kbd id="key">Ctrl</kbd> <kbd>V</kbd>
+            </div>
+          </div>
+        </div>
+        <div class="samples">
+          <h3>Try a sample</h3>
+          <div id="examples"></div>
+        </div>
+      </section>
+      <input
+        hidden
+        id="file"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,application/pdf"
+      />
+      <section id="workspace" hidden>
+        <div class="toolrow">
+          <button id="clear"><i data-icon="back"></i>New file</button
+          ><strong id="name"></strong
+          ><button
+            id="discard"
+            aria-label="Clear document"
+            title="Clear document"
+          >
+            <i data-icon="trash"></i>
+          </button>
+        </div>
+        <div id="panes">
+          <div class="panel">
+            <div class="controls">
+              <strong>Document</strong>
+              <div id="pagination" hidden>
+                <button id="prev" aria-label="Previous page">
+                  <i data-icon="left"></i></button
+                ><span id="page"></span
+                ><button id="next" aria-label="Next page">
+                  <i data-icon="right"></i>
+                </button>
+              </div>
+              <button
+                id="rotate"
+                title="Rotate clockwise"
+                aria-label="Rotate clockwise"
+              >
+                <i data-icon="rotate"></i>
+              </button>
+            </div>
+            <div id="preview">
+              <canvas id="sheet" aria-label="Document preview"></canvas>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="controls">
+              <div id="tabs">
+                <button data-tab="text" aria-pressed="true">Text</button
+                ><button data-tab="buyer">Buyer</button
+                ><button data-tab="json">JSON</button>
+              </div>
+              <select id="script" aria-label="Recognition script">
+                <option value="auto">Auto script</option>
+                <option value="latin">Latin</option>
+                <option value="arabic">Arabic</option>
+                <option value="ch">Chinese</option>
+                <option value="cyrillic">Cyrillic</option>
+                <option value="devanagari">Devanagari</option>
+                <option value="greek">Greek</option>
+                <option value="korean">Korean</option>
+              </select>
+            </div>
+            <div id="note" hidden>
+              Experimental invoice buyer details. Check against the original
+              before using.
+            </div>
+            <div id="busy" role="status"></div>
+            <textarea
+              id="result"
+              aria-label="Extracted content"
+              dir="auto"
+              spellcheck="false"
+              hidden
+            ></textarea>
+            <div class="controls">
+              <span id="summary"></span
+              ><button id="save" disabled><i data-icon="save"></i>Save</button
+              ><button id="copy" class="primary" disabled>
+                <i data-icon="copy"></i><span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="error" hidden role="alert"></div>
+    </main>
+    <footer>
+      <button data-dialog="privacy">
+        <i data-icon="shield"></i>Your files stay on this device</button
+      ><span>·</span><button data-dialog="credits">Credits</button>
+    </footer>
+    <dialog id="info">
+      <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+      <div id="body"></div>
+    </dialog>
+    <template id="guide"
+      ><h2>How it works</h2>
+      <p>
+        Choose one image or PDF, drop it on the page, or paste an image. The
+        first scan downloads about 30 MB of recognition software. Keep this tab
+        open while it works.
+      </p>
+      <p>
+        For a PDF, move between pages to scan them individually. If text looks
+        wrong, rotate the page or choose a writing system instead of Auto
+        script.
+      </p>
+      <p>
+        Edit the text before copying or saving. JSON includes the original OCR
+        lines and coordinates. Buyer suggests a name and address for invoices
+        that have a buyer block. It can guess incorrectly, especially on other
+        documents.
+      </p>
+      <p>
+        Changing pages or rescanning discards edits. Save anything you want to
+        keep first.
+      </p></template
+    >
+    <template id="privacy"
+      ><h2>What stays private?</h2>
+      <p>
+        Paperline reads your files in this tab. Images, filenames and extracted
+        text stay on your device. We have no upload endpoint, database,
+        analytics or tracking cookies.
+      </p>
+      <p>
+        Your browser requests public app files, fonts and recognition models
+        from Vercel. Like any host, Vercel can process network metadata such as
+        your IP address and request times.
+      </p>
+      <p>
+        Use New file or close the tab to clear the working document. Anything
+        you copy or save remains in your clipboard or downloads. Your browser
+        may cache the app itself.
+      </p></template
+    >
+    <template id="credits"
+      ><h2>Credits</h2>
+      <p>
+        Paperline runs Rust and WebAssembly in your browser. Its OCR models are
+        quantized versions of PaddlePaddle PP-OCRv5 and PP-LCNet models.
+      </p>
+      <p>
+        The experimental invoice model was trained on examples derived from
+        FATURA by Limam et al., Zenodo record 8261508, CC BY 4.0. The sample
+        documents are fictional.
+      </p>
+      <p>
+        <a href="/notices.txt" target="_blank" rel="noopener"
+          >Model sources and third-party notices</a
+        >
+      </p></template
+    >
+  </body>
+</html>
